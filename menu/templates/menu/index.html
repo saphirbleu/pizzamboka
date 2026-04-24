@@ -1,0 +1,136 @@
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Mboka</title>
+    <link rel="stylesheet" href="{% static 'menu/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="top">
+        <span><i class="fa-solid fa-location-dot"></i> <strong>81 rue kintouarie </strong></span>
+        <span> <i class="fa-solid fa-house"></i> <strong>HOME SWEET HOME</strong></span>
+    </div>
+    <!-- pour inserer l'image -->
+     
+    <section>
+        <div class="affiche">
+            <nav>
+                <div class="logo">Pizza <span class="mboka">M</span>boka</div>
+                <div class="liens">
+
+                    <a href="#apropos"class="active">ACCEUIL</a>
+                    <a href="#menu">MENU</a>
+                    <a href="#Galerie">GALERIE</a>
+                    <a href="#contact">CONTACT</a>
+                </div>
+            </nav>
+            
+            <div class="texte">
+                <h1> Amazing <span>Pizza's!</span></h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quod expedita vel quis!</p>
+                <button class="btn">Savoir plus</button>
+            </div>
+
+            <div class="points">
+                <span class="point active"></span>
+                <span class="point a"></span>
+                <span class="point b"></span>
+            </div>
+        </div>
+
+     </section>
+
+     <section class="apropos" id="apropos">
+
+        <div class="iguins">
+            <h2>welcome to the pizza <span>place</span> </h2>
+            <P>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Non.</P>
+        </div>
+
+        <div class="image">
+            <img src="{% static 'menu/images/welcome-image.png' %}" alt="chef de pizza" title="cv">
+        </div>
+
+     </section>
+
+<!-- 02 juin  -->
+     <section class="galerie">
+
+        <div class="galerie_entete">
+            <h2>Our <span> Speciality</span></h2>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Totam, dolores eaque. Esse mollitia repudiandae error inventore id aspernatur doloribus sequi?</p>
+
+        </div>
+
+        <div class="galerie_contener" id="menu">
+            
+            {% for pizza in pizzas %}
+            <div class="galerie_element">
+
+                <div class="galerie_image">
+                    <img src="{{ pizza.image.url }}" alt="{{ pizza.nom }}">
+                    <span>{{ pizza.prix }}fcfa</span>
+                </div>
+
+                <div class="info">
+                    <p>{{ pizza.nom }}</p>
+                    <button class="bto">Buy</button>
+                </div>
+
+            </div>
+
+            {% endfor %}
+        </div>
+
+     </section>
+
+     <!-- 06 juin 2025 -->
+
+     <section class="contact" id="contact">
+
+        <div class="contact-header">
+
+            <h2><span>Us</span>Contact</h2>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Rem, perferendis.</p>
+        </div>
+
+        <div class="contact-form">
+            <form action="">
+
+                    <input type="text" placeholder="veuillez entrer votre Nom" required>
+                    <input type="email" id="email" name="email" placeholder="veuillez entrer votre email" required>
+                    <textarea placeholder="taper votre message"></textarea>
+                    <button type="submit">enoyer</button>
+            </form>
+            
+        </div>
+
+
+     </section>
+<!-- 09 juin -->
+     <footer>
+        <div class="footer-contener">
+            <div class="footer-logo">Pizza</div>
+            <div class="footer-liens">
+                <a href="#Acceuil" class="Acceuil active">ACCEUIL</a>
+                <a href="#Menu">MENU</a>
+                <a href="#Galerie">GALERIE</a>
+                <a href="#Contact">CONTACT</a>
+            </div>
+            <div class="footer-socials">
+                <a href="#"><i class="fab fa-facebook-f"></i> </a>
+                <a href="#"><i class="fab fa-twitter"></i> </a>
+                <a href="#"><i class="fab fa-instagram"></i> </a>
+            </div>
+        </div>
+        <p>&copy;2025 Pizza place. All rigths reserved. </p>
+
+     </footer>
+</body>
+</html>
